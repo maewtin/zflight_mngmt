@@ -1,0 +1,20 @@
+/* Enter your custom styles here */
+
+/* Custom style for Cancel button */
+.cancelButtonStyle {
+    background-color: #FF8C00 !important;
+    color: white !important;
+}
+
+.cancelButtonStyle .sapMBtnContent {
+    color: white !important;
+}
+
+.createButtonStyle {
+    background-color: #56e35a !important;
+    color: white !important;
+}
+
+.createButtonStyle .sapMBtnContent {
+    color: white !important;
+}

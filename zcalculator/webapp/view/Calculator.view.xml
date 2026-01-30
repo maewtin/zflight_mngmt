@@ -1,0 +1,19 @@
+<mvc:View
+    controllerName="zcalculator.controller.Calculator"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <Input value="{SimpleModel>/input1}" placeholder="Enter first number" />
+            <Input value="{SimpleModel>/input2}" placeholder="Enter second number" />
+            <Input value="{SimpleModel>/input3}" enabled="false" placeholder="Result" />
+            <Input value="{SimpleModel>/CC}" />
+            <Button text="Calculator" press="onCalculate"></Button>
+        </content>
+        
+    </Page>
+</mvc:View>

@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        title="Select Service"
+        search=".onServiceValueHelpSearch"
+        confirm=".onServiceValueHelpClose"
+        cancel=".onServiceValueHelpClose"
+        items="{serviceOptions>/}"
+    >
+        <!-- <StandardListItem
+            title="{serviceOptions>text}"
+            type="Active"
+        /> -->
+        <StandardListItem
+            title="{serviceOptions>TEXT}"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

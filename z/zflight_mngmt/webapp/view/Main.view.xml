@@ -1,0 +1,212 @@
+<mvc:View
+    controllerName="zflightmngmt01.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        id="page"
+        title="{i18n>title}"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <table:Table
+                    rows="{flightBooking>/}"
+                    selectionMode="None"
+                    ariaLabelledBy="title"
+                    enableColumnReordering="true"
+                    enableSelectAll="true"
+                    width="auto"
+                    class="sapUiSizeCompact"
+                    rowActionCount="1"
+                >
+                    <table:extension>
+                        <OverflowToolbar>
+                            <Title text="Bookings" />
+                            <ToolbarSpacer />
+                            <SearchField
+                                id="searchField"
+                                width="20rem"
+                                placeholder="Search..."
+                                search=".onSearch"
+                            />
+                            <Button
+                                icon="sap-icon://excel-attachment"
+                                text="Export"
+                                press=".onExport"
+                            />
+                            <Button
+                                icon="sap-icon://add"
+                                text="Create Flight Booking"
+                                type="Emphasized"
+                                press=".onCreateBooking"
+                            />
+                        </OverflowToolbar>
+                    </table:extension>
+                    <table:rowActionTemplate>
+                        <table:RowAction>
+                            <table:items>
+                                <table:RowActionItem
+                                    type="Navigation"
+                                    press=".onNavToUpdateDetail"
+                                />
+                            </table:items>
+                        </table:RowAction>
+                    </table:rowActionTemplate>
+                    <table:columns>
+                        <table:Column
+                            width="8rem"
+                            sortProperty="ID"
+                            filterProperty="ID"
+                        >
+                            <Label text="Flight ID" />
+                            <table:template>
+                                <Text text="{flightBooking>ID}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="DAT"
+                        >
+                            <Label text="Departure Date" />
+                            <table:template>
+                                <Text
+                                    text="{
+                                    path: 'flightBooking>DAT',
+                                    formatter: '._formatter.formatDate'
+                                }"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="8rem"
+                            sortProperty="SEATNO"
+                            filterProperty="SEATNO"
+                        >
+                            <Label text="Seat Number" />
+                            <table:template>
+                                <Text text="{flightBooking>SEATNO}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="FIRSTNAME"
+                            filterProperty="FIRSTNAME"
+                        >
+                            <Label text="First Name" />
+                            <table:template>
+                                <Text text="{flightBooking>FIRSTNAME}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="LASTNAME"
+                            filterProperty="LASTNAME"
+                        >
+                            <Label text="Last Name" />
+                            <table:template>
+                                <Text text="{flightBooking>LASTNAME}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="8rem"
+                            sortProperty="FL_SMOKER"
+                            filterProperty="FL_SMOKER"
+                            hAlign="Center"
+                        >
+                            <Label text="Smoker" />
+                            <table:template>
+                                <Text
+                                    text="{
+                                    path: 'flightBooking>FL_SMOKER',
+                                    formatter: '._formatter.formatBoolean'
+                                }"
+                                />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="CLASSF"
+                            filterProperty="CLASSF"
+                            hAlign="Center"
+                        >
+                            <Label text="First Class" />
+                            <table:template>
+                                <Text text="{flightBooking>CLASSF}" />
+                                <!-- <Text
+                                    text="{=${flightBooking>CLASSF} === 'X' ? 'Yes' : '' }"
+                                /> -->
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="CLASSB"
+                            filterProperty="CLASSB"
+                            hAlign="Center"
+                        >
+                            <Label text="Business Class" />
+                            <table:template>
+                                <Text text="{flightBooking>CLASSB}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="CLASSE"
+                            filterProperty="CLASSE"
+                            hAlign="Center"
+                        >
+                            <Label text="Economy Class" />
+                            <table:template>
+                                <Text text="{flightBooking>CLASSE}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="12rem"
+                            sortProperty="MEAL"
+                            filterProperty="MEAL"
+                        >
+                            <Label text="Meals on Plane" />
+                            <table:template>
+                                <Text text="{flightBooking>MEAL}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="15rem"
+                            sortProperty="SERVICE"
+                            filterProperty="SERVICE"
+                        >
+                            <Label text="Flight Services" />
+                            <table:template>
+                                <Text text="{flightBooking>SERVICE}" />
+                            </table:template>
+                        </table:Column>
+
+                        <table:Column
+                            width="10rem"
+                            sortProperty="DISCOUT"
+                            filterProperty="DISCOUT"
+                            hAlign="End"
+                        >
+                            <Label text="Discount (%)" />
+                            <table:template>
+                                <Text text="{flightBooking>DISCOUT}" />
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

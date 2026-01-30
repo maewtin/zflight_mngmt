@@ -1,0 +1,134 @@
+<mvc:View
+    controllerName="zflightmngmt01.controller.CreateFlightBooking"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="createPage"
+        title="Create Flight Booking"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <f:SimpleForm
+                id="bookingForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="Flight ID" required="true" />
+                    <Input
+                        id="inputID"
+                        value="{newBooking>/ID}"
+                        maxLength="5"
+                    />
+
+                    <Label text="Departure Date" required="true" />
+                    <DatePicker
+                        id="inputDAT"
+                        value="{newBooking>/DAT}"
+                        displayFormat="yyyy-MM-dd"
+                        valueFormat="yyyy-MM-dd"
+                    />
+
+                    <Label text="Seat Number" required="true" />
+                    <Input
+                        id="inputSEATNO"
+                        value="{newBooking>/SEATNO}"
+                        maxLength="3"
+                    />
+
+                    <Label text="First Name" required="true" />
+                    <Input
+                        id="inputFIRSTNAME"
+                        value="{newBooking>/FIRSTNAME}"
+                        maxLength="15"
+                    />
+
+                    <Label text="Last Name" required="true" />
+                    <Input
+                        id="inputLASTNAME"
+                        value="{newBooking>/LASTNAME}"
+                        maxLength="15"
+                    />
+
+                    <Label text="Smoker" />
+                    <CheckBox
+                        id="inputFL_SMOKER"
+                        selected="{newBooking>/FL_SMOKER}"
+                    />
+
+                    <Label text="First Class" />
+                    <CheckBox
+                        id="inputCLASSF"
+                        selected="{newBooking>/CLASSF}"
+                    />
+
+                    <Label text="Business Class" />
+                    <CheckBox
+                        id="inputCLASSB"
+                        selected="{newBooking>/CLASSB}"
+                    />
+
+                    <Label text="Economy Class" />
+                    <CheckBox
+                        id="inputCLASSE"
+                        selected="{newBooking>/CLASSE}"
+                    />
+
+                    <Label text="Meals on Plane" />
+                    <Input
+                        id="inputMEAL"
+                        value="{newBooking>/MEAL}"
+                        maxLength="15"
+                    />
+
+                    <Label text="Flight Services" />
+                    <Input
+                        id="inputSERVICE"
+                        value="{newBooking>/SERVICE}"
+                        maxLength="20"
+                    />
+
+                    <Label text="Discount (%)" />
+                    <Input
+                        id="inputDISCOUT"
+                        value="{newBooking>/DISCOUT}"
+                        maxLength="4"
+                    />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Cancel"
+                    press=".onCancel"
+                    class="cancelButtonStyle"
+                />
+                <Button
+                    text="Create"
+                    type="Emphasized"
+                    press=".onCreate"
+                    class="createButtonStyle"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,181 @@
+<mvc:View
+    controllerName="zflightmngmt01.controller.UpdateFlightBooking"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page
+        id="updatePage"
+        title="Update Flight Booking"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <f:SimpleForm
+                id="bookingForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="3"
+                labelSpanL="3"
+                labelSpanM="3"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="4"
+                emptySpanL="4"
+                emptySpanM="4"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false"
+            >
+                <f:content>
+                    <Label text="Flight ID" />
+                    <Input
+                        id="inputID"
+                        value="{updateBooking>/ID}"
+                        enabled="false"
+                    />
+
+                    <Label text="Departure Date" />
+                    <Input
+                        id="inputDAT"
+                        value="{updateBooking>/DAT}"
+                        enabled="false"
+                    />
+
+                    <Label text="Seat Number" />
+                    <Input
+                        id="inputSEATNO"
+                        value="{updateBooking>/SEATNO}"
+                        enabled="false"
+                    />
+
+                    <Label
+                        text="First Name"
+                        required="true"
+                    />
+                    <Input
+                        id="inputFIRSTNAME"
+                        value="{updateBooking>/FIRSTNAME}"
+                        maxLength="15"
+                        class="zCSSFlightMngmt zsapMInputBase"
+                    />
+
+                    <Label
+                        text="Last Name"
+                        required="true"
+                    />
+                    <Input
+                        id="inputLASTNAME"
+                        value="{updateBooking>/LASTNAME}"
+                        maxLength="15"
+                    />
+
+                    <Label text="Smoker" />
+                    <CheckBox
+                        id="inputFL_SMOKER"
+                        selected="{updateBooking>/FL_SMOKER}"
+                    />
+
+                    <Label text="First Class" />
+                    <CheckBox
+                        id="inputCLASSF"
+                        selected="{updateBooking>/CLASSF}"
+                    />
+
+                    <Label text="Business Class" />
+                    <CheckBox
+                        id="inputCLASSB"
+                        selected="{updateBooking>/CLASSB}"
+                    />
+
+                    <Label text="Economy Class" />
+                    <CheckBox
+                        id="inputCLASSE"
+                        selected="{updateBooking>/CLASSE}"
+                    />
+
+                    <Label text="Meals on Plane" />
+                    <!-- Backup: Old Input field
+                    <Input
+                        id="inputMEAL"
+                        value="{updateBooking>/MEAL}"
+                        maxLength="15"
+                    />
+                    -->
+                    <Select
+                        id="selectMEAL"
+                        selectedKey="{updateBooking>/MEAL}"
+                        items="{mealOptions>/}"
+                    >
+                        <!-- <core:Item
+                            key="{mealOptions>key}"
+                            text="{mealOptions>text}"
+                        /> -->
+                        <core:Item
+                            key="{mealOptions>KEY}"
+                            text="{mealOptions>TEXT}"
+                        />
+                    </Select>
+
+                    <Label text="Flight Services" />
+                    <!-- Backup: Old Input field
+                    <Input
+                        id="inputSERVICE"
+                        value="{updateBooking>/SERVICE}"
+                        maxLength="20"
+                    />
+                    -->
+                    <Input
+                        id="inputSERVICE"
+                        value="{updateBooking>/SERVICE}"
+                        showSuggestion="true"
+                        showValueHelp="true"
+                        valueHelpRequest=".onServiceValueHelpRequest"
+                        suggestionItems="{serviceOptions>/}"
+                        maxLength="20"
+                    >
+                        <suggestionItems>
+                            <!-- <core:Item text="{serviceOptions>text}" /> -->
+                            <core:Item text="{serviceOptions>TEXT}" />
+                        </suggestionItems>
+                    </Input>
+
+                    <Label text="Discount (%)" />
+                    <Input
+                        id="inputDISCOUT"
+                        value="{updateBooking>/DISCOUT}"
+                        maxLength="4"
+                    />
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Cancel"
+                    press=".onCancel"
+                />
+                <Button
+                    text="Update"
+                    type="Emphasized"
+                    press=".onUpdate"
+                />
+                <Button
+                    text="Delete"
+                    type="Reject"
+                    press=".onDelete"
+                />
+                <Button
+                    text="User Manual"
+                    icon="sap-icon://document"
+                    press=".onUserManual"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
